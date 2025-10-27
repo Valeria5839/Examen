@@ -1,0 +1,44 @@
+.container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.list-group {
+  margin: 20px auto;
+  width: 300px;
+}
+
+.list-group-item {
+  background-color: #ffd6e8;  
+  border: 1px solid #f5a6c4; 
+  color: #d63384;             
+  margin-bottom: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f5a6c4; 
+}
+
+.modal-content {
+  border-radius: 10px;
+  background-color: #ffe6f0; 
+}
+
+.card {
+  margin: auto;
+  background-color: #fff0f6; 
+  border: none;
+}
+
+.card-title {
+  color: #d63384; 
+  font-weight: bold;
+}
+.pokemon-card:hover {
+  transform: scale(1.05);
+  transition: 0.3s;
+  background-color: #f8f9fa;
+}
+

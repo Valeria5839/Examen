@@ -1,0 +1,53 @@
+<<div class="pokemon-container container mt-4">
+  <h1 class="titulo text-center mb-4">Lista de Pokemones</h1>
+
+  <div class="row g-4">
+    @for (pokemon of listaPokemones; track pokemon; let i = $index) {
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <div class="card shadow-sm text-center pokemon-card h-100"
+             (click)="mostrarPokemon(i)"
+             data-bs-toggle="modal"
+             data-bs-target="#pokemonModal"
+             style="cursor: pointer;">
+          <div class="card-body">
+            
+            
+            <h5 class="card-title text-capitalize">{{ pokemon.name }}</h5>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="text-center text-muted mt-4 mensaje-carga">
+        Cargando Pokémon... 🔄 Si tarda demasiado, recarga la página.
+      </p>
+    }
+  </div>
+
+ 
+  <div class="modal fade" id="pokemonModal" tabindex="-1" aria-labelledby="pokemonModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-pokemon">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="pokemonModalLabel">
+            {{ pokemonSeleccionado?.name || 'Cargando...' }}
+          </h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center">
+            <img [src]="pokemonSeleccionado?.sprites?.front_default" 
+                 alt="Imagen Pokémon" 
+                 class="pokemon-img img-fluid mb-3" 
+                 style="max-height: 120px;">
+            <p><b>Tipo:</b> {{ pokemonSeleccionado?.types[0]?.type?.name }}</p>
+            <p><b>Altura:</b> {{ pokemonSeleccionado?.height }}</p>
+            <p><b>Peso:</b> {{ pokemonSeleccionado?.weight }}</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">Salir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
